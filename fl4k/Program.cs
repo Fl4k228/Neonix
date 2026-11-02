@@ -36,6 +36,9 @@ namespace fl4k
             form.GoldenSectionRequested += () =>
                 OpenLaboratory(new GoldenSectionForm());
 
+            form.VietoRequested += () =>
+                OpenLaboratory(new VietoForm());
+
             form.NeonixRequested += () =>
                 OpenLaboratory(new NeonixForm());
 

@@ -9,6 +9,7 @@ namespace fl4k
     {
         public event Action? DichotomyRequested;
         public event Action? GoldenSectionRequested;
+        public event Action? VietoRequested;
         public event Action? NeonixRequested;
         public event Action? ExitRequested;
 
@@ -56,6 +57,9 @@ namespace fl4k
 
         private void btnNeonix_Click(object? sender, EventArgs e)
             => NeonixRequested?.Invoke();
+
+        private void btnVieto_Click(object? sender, EventArgs e)
+            => VietoRequested?.Invoke();
 
         private void btnExit_Click(object? sender, EventArgs e)
             => ExitRequested?.Invoke();
