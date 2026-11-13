@@ -10,6 +10,7 @@ namespace fl4k
         public event Action? DichotomyRequested;
         public event Action? GoldenSectionRequested;
         public event Action? VietoRequested;
+        public event Action? NewtonRequested;
         public event Action? NeonixRequested;
         public event Action? ExitRequested;
 
@@ -60,6 +61,9 @@ namespace fl4k
 
         private void btnVieto_Click(object? sender, EventArgs e)
             => VietoRequested?.Invoke();
+
+        private void btnNewton_Click(object? sender, EventArgs e)
+            => NewtonRequested?.Invoke();
 
         private void btnExit_Click(object? sender, EventArgs e)
             => ExitRequested?.Invoke();

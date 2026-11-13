@@ -39,6 +39,9 @@ namespace fl4k
             form.VietoRequested += () =>
                 OpenLaboratory(new VietoForm());
 
+            form.NewtonRequested += () =>
+                OpenLaboratory(new NewtonForm());
+
             form.NeonixRequested += () =>
                 OpenLaboratory(new NeonixForm());
 

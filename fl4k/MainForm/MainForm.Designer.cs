@@ -15,6 +15,7 @@ namespace fl4k
         private MainMenuButton btnGoldenSection = null!;
         private MainMenuButton btnNeonix = null!;
         private MainMenuButton btnVieto = null!;
+        private MainMenuButton btnNewton = null!;
         private MainMenuButton btnExit = null!;
 
         protected override void Dispose(bool disposing)
@@ -38,6 +39,7 @@ namespace fl4k
             btnGoldenSection = new MainMenuButton();
             btnNeonix = new MainMenuButton();
             btnVieto = new MainMenuButton();
+            btnNewton = new MainMenuButton();
             btnExit = new MainMenuButton();
 
             var brand = new Label();
@@ -108,7 +110,7 @@ namespace fl4k
             contentPanel.Dock = DockStyle.Fill;
             contentPanel.BackColor = Color.FromArgb(14, 14, 14);
 
-            choiceCard.Size = new Size(660, 500);
+            choiceCard.Size = new Size(660, 560);
             choiceCard.BackColor = Color.FromArgb(30, 30, 30);
 
             cardTitle.Text = "ВЫБЕРИТЕ ЛАБОРАТОРНУЮ РАБОТУ";
@@ -146,6 +148,13 @@ namespace fl4k
             btnVieto.SetBounds(80, 332, 500, 56);
             btnVieto.Click += btnVieto_Click;
 
+            btnNewton.Text = "МЕТОД НЬЮТОНА";
+            btnNewton.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnNewton.ForeColor = Color.White;
+            btnNewton.BackColor = Color.FromArgb(38, 38, 38);
+            btnNewton.SetBounds(80, 402, 500, 56);
+            btnNewton.Click += btnNewton_Click;
+
             btnNeonix.Text = "ВИЗУАЛИЗАЦИЯ СОРТИРОВКИ";
             btnNeonix.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnNeonix.ForeColor = Color.White;
@@ -157,7 +166,7 @@ namespace fl4k
             btnExit.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnExit.ForeColor = Color.White;
             btnExit.BackColor = Color.FromArgb(34, 34, 34);
-            btnExit.SetBounds(80, 414, 500, 48);
+            btnExit.SetBounds(80, 474, 500, 48);
             btnExit.Click += btnExit_Click;
 
             choiceCard.Controls.Add(cardTitle);
@@ -165,6 +174,7 @@ namespace fl4k
             choiceCard.Controls.Add(btnDichotomy);
             choiceCard.Controls.Add(btnGoldenSection);
             choiceCard.Controls.Add(btnVieto);
+            choiceCard.Controls.Add(btnNewton);
             choiceCard.Controls.Add(btnNeonix);
             choiceCard.Controls.Add(btnExit);
 
