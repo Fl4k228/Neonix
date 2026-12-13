@@ -16,6 +16,7 @@ namespace fl4k
         private MainMenuButton btnNeonix = null!;
         private MainMenuButton btnVieto = null!;
         private MainMenuButton btnNewton = null!;
+        private MainMenuButton btnIntegral = null!;
         private MainMenuButton btnExit = null!;
 
         protected override void Dispose(bool disposing)
@@ -40,6 +41,7 @@ namespace fl4k
             btnNeonix = new MainMenuButton();
             btnVieto = new MainMenuButton();
             btnNewton = new MainMenuButton();
+            btnIntegral = new MainMenuButton();
             btnExit = new MainMenuButton();
 
             var brand = new Label();
@@ -97,7 +99,6 @@ namespace fl4k
             headerTitle.AutoSize = true;
             headerTitle.Location = new Point(22, 8);
 
-            headerSubtitle.Text = "Выберите работу для запуска";
             headerSubtitle.Font = new Font("Segoe UI", 9F);
             headerSubtitle.ForeColor = Color.FromArgb(155, 155, 155);
             headerSubtitle.BackColor = Color.Transparent;
@@ -110,7 +111,7 @@ namespace fl4k
             contentPanel.Dock = DockStyle.Fill;
             contentPanel.BackColor = Color.FromArgb(14, 14, 14);
 
-            choiceCard.Size = new Size(660, 560);
+            choiceCard.Size = new Size(660, 620);
             choiceCard.BackColor = Color.FromArgb(30, 30, 30);
 
             cardTitle.Text = "ВЫБЕРИТЕ ЛАБОРАТОРНУЮ РАБОТУ";
@@ -166,7 +167,14 @@ namespace fl4k
             btnExit.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnExit.ForeColor = Color.White;
             btnExit.BackColor = Color.FromArgb(34, 34, 34);
-            btnExit.SetBounds(80, 474, 500, 48);
+            btnIntegral.Text = "ВЫЧИСЛЕНИЕ ИНТЕГРАЛА";
+            btnIntegral.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnIntegral.ForeColor = Color.White;
+            btnIntegral.BackColor = Color.FromArgb(38, 38, 38);
+            btnIntegral.SetBounds(80, 472, 500, 56);
+            btnIntegral.Click += btnIntegral_Click;
+
+            btnExit.SetBounds(80, 542, 500, 48);
             btnExit.Click += btnExit_Click;
 
             choiceCard.Controls.Add(cardTitle);
@@ -175,6 +183,7 @@ namespace fl4k
             choiceCard.Controls.Add(btnGoldenSection);
             choiceCard.Controls.Add(btnVieto);
             choiceCard.Controls.Add(btnNewton);
+            choiceCard.Controls.Add(btnIntegral);
             choiceCard.Controls.Add(btnNeonix);
             choiceCard.Controls.Add(btnExit);
 

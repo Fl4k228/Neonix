@@ -42,6 +42,9 @@ namespace fl4k
             form.NewtonRequested += () =>
                 OpenLaboratory(new NewtonForm());
 
+            form.IntegralRequested += () =>
+                OpenLaboratory(new Integral());
+
             form.NeonixRequested += () =>
                 OpenLaboratory(new NeonixForm());
 

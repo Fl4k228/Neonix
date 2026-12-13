@@ -11,6 +11,7 @@ namespace fl4k
         public event Action? GoldenSectionRequested;
         public event Action? VietoRequested;
         public event Action? NewtonRequested;
+        public event Action? IntegralRequested;
         public event Action? NeonixRequested;
         public event Action? ExitRequested;
 
@@ -64,6 +65,9 @@ namespace fl4k
 
         private void btnNewton_Click(object? sender, EventArgs e)
             => NewtonRequested?.Invoke();
+
+        private void btnIntegral_Click(object? sender, EventArgs e)
+            => IntegralRequested?.Invoke();
 
         private void btnExit_Click(object? sender, EventArgs e)
             => ExitRequested?.Invoke();
