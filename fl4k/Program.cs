@@ -45,6 +45,9 @@ namespace fl4k
             form.IntegralRequested += () =>
                 OpenLaboratory(new Integral());
 
+            form.LeastSquaresRequested += () =>
+                OpenLaboratory(new LeastSquaresForm());
+
             form.NeonixRequested += () =>
                 OpenLaboratory(new NeonixForm());
 

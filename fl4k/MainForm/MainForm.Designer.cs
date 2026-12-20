@@ -17,6 +17,7 @@ namespace fl4k
         private MainMenuButton btnVieto = null!;
         private MainMenuButton btnNewton = null!;
         private MainMenuButton btnIntegral = null!;
+        private MainMenuButton btnLeastSquares = null!;
         private MainMenuButton btnExit = null!;
 
         protected override void Dispose(bool disposing)
@@ -42,6 +43,7 @@ namespace fl4k
             btnVieto = new MainMenuButton();
             btnNewton = new MainMenuButton();
             btnIntegral = new MainMenuButton();
+            btnLeastSquares = new MainMenuButton();
             btnExit = new MainMenuButton();
 
             var brand = new Label();
@@ -132,35 +134,35 @@ namespace fl4k
             btnDichotomy.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnDichotomy.ForeColor = Color.White;
             btnDichotomy.BackColor = Color.FromArgb(38, 38, 38);
-            btnDichotomy.SetBounds(80, 192, 500, 56);
+            btnDichotomy.SetBounds(80, 176, 500, 52);
             btnDichotomy.Click += btnDichotomy_Click;
 
             btnGoldenSection.Text = "ЗОЛОТОЕ СЕЧЕНИЕ";
             btnGoldenSection.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnGoldenSection.ForeColor = Color.White;
             btnGoldenSection.BackColor = Color.FromArgb(38, 38, 38);
-            btnGoldenSection.SetBounds(80, 262, 500, 56);
+            btnGoldenSection.SetBounds(80, 236, 500, 52);
             btnGoldenSection.Click += btnGoldenSection_Click;
 
             btnVieto.Text = "ТЕОРЕМА ВИЕТА";
             btnVieto.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnVieto.ForeColor = Color.White;
             btnVieto.BackColor = Color.FromArgb(38, 38, 38);
-            btnVieto.SetBounds(80, 332, 500, 56);
+            btnVieto.SetBounds(80, 296, 500, 52);
             btnVieto.Click += btnVieto_Click;
 
             btnNewton.Text = "МЕТОД НЬЮТОНА";
             btnNewton.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnNewton.ForeColor = Color.White;
             btnNewton.BackColor = Color.FromArgb(38, 38, 38);
-            btnNewton.SetBounds(80, 402, 500, 56);
+            btnNewton.SetBounds(80, 356, 500, 52);
             btnNewton.Click += btnNewton_Click;
 
             btnNeonix.Text = "ВИЗУАЛИЗАЦИЯ СОРТИРОВКИ";
             btnNeonix.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnNeonix.ForeColor = Color.White;
             btnNeonix.BackColor = Color.FromArgb(38, 38, 38);
-            btnNeonix.SetBounds(80, 122, 500, 56);
+            btnNeonix.SetBounds(80, 116, 500, 52);
             btnNeonix.Click += btnNeonix_Click;
 
             btnExit.Text = "ВЫХОД";
@@ -171,10 +173,17 @@ namespace fl4k
             btnIntegral.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnIntegral.ForeColor = Color.White;
             btnIntegral.BackColor = Color.FromArgb(38, 38, 38);
-            btnIntegral.SetBounds(80, 472, 500, 56);
+            btnIntegral.SetBounds(80, 416, 500, 52);
             btnIntegral.Click += btnIntegral_Click;
 
-            btnExit.SetBounds(80, 542, 500, 48);
+            btnLeastSquares.Text = "МЕТОД НАИМЕНЬШИХ КВАДРАТОВ";
+            btnLeastSquares.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnLeastSquares.ForeColor = Color.White;
+            btnLeastSquares.BackColor = Color.FromArgb(38, 38, 38);
+            btnLeastSquares.SetBounds(80, 476, 500, 52);
+            btnLeastSquares.Click += btnLeastSquares_Click;
+
+            btnExit.SetBounds(80, 544, 500, 48);
             btnExit.Click += btnExit_Click;
 
             choiceCard.Controls.Add(cardTitle);
@@ -184,6 +193,7 @@ namespace fl4k
             choiceCard.Controls.Add(btnVieto);
             choiceCard.Controls.Add(btnNewton);
             choiceCard.Controls.Add(btnIntegral);
+            choiceCard.Controls.Add(btnLeastSquares);
             choiceCard.Controls.Add(btnNeonix);
             choiceCard.Controls.Add(btnExit);
 
