@@ -1,4 +1,4 @@
-#nullable enable
+﻿#nullable enable
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -736,9 +736,13 @@ namespace fl4k
                 return;
 
             e.PaintBackground(e.ClipBounds, true);
+            Graphics? graphics = e.Graphics;
+            if (graphics == null)
+                return;
+
             Rectangle rect = e.CellBounds;
             using (var brush = new SolidBrush(Color.FromArgb(46, 46, 46)))
-                e.Graphics.FillRectangle(brush, rect);
+                graphics.FillRectangle(brush, rect);
             using (var pen = new Pen(Color.FromArgb(235, 235, 235), 2f))
             {
                 pen.StartCap = LineCap.Round;
@@ -746,9 +750,9 @@ namespace fl4k
                 int cx = rect.Left + rect.Width / 2;
                 int cy = rect.Top + rect.Height / 2;
                 int r = 5;
-                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                e.Graphics.DrawLine(pen, cx - r, cy - r, cx + r, cy + r);
-                e.Graphics.DrawLine(pen, cx + r, cy - r, cx - r, cy + r);
+                graphics.SmoothingMode = SmoothingMode.AntiAlias;
+                graphics.DrawLine(pen, cx - r, cy - r, cx + r, cy + r);
+                graphics.DrawLine(pen, cx + r, cy - r, cx - r, cy + r);
             }
             e.Handled = true;
         }

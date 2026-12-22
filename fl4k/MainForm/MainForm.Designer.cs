@@ -13,7 +13,8 @@ namespace fl4k
         private MainRoundedPanel choiceCard = null!;
         private MainMenuButton btnDichotomy = null!;
         private MainMenuButton btnGoldenSection = null!;
-        private MainMenuButton btnNeonix = null!;
+        private MainMenuButton btnSlau = null!;
+        private MainMenuButton btnSortirovka = null!;
         private MainMenuButton btnVieto = null!;
         private MainMenuButton btnNewton = null!;
         private MainMenuButton btnIntegral = null!;
@@ -39,7 +40,8 @@ namespace fl4k
 
             btnDichotomy = new MainMenuButton();
             btnGoldenSection = new MainMenuButton();
-            btnNeonix = new MainMenuButton();
+            btnSlau = new MainMenuButton();
+            btnSortirovka = new MainMenuButton();
             btnVieto = new MainMenuButton();
             btnNewton = new MainMenuButton();
             btnIntegral = new MainMenuButton();
@@ -113,7 +115,7 @@ namespace fl4k
             contentPanel.Dock = DockStyle.Fill;
             contentPanel.BackColor = Color.FromArgb(14, 14, 14);
 
-            choiceCard.Size = new Size(660, 620);
+            choiceCard.Size = new Size(660, 680);
             choiceCard.BackColor = Color.FromArgb(30, 30, 30);
 
             cardTitle.Text = "ВЫБЕРИТЕ ЛАБОРАТОРНУЮ РАБОТУ";
@@ -158,12 +160,12 @@ namespace fl4k
             btnNewton.SetBounds(80, 356, 500, 52);
             btnNewton.Click += btnNewton_Click;
 
-            btnNeonix.Text = "ВИЗУАЛИЗАЦИЯ СОРТИРОВКИ";
-            btnNeonix.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            btnNeonix.ForeColor = Color.White;
-            btnNeonix.BackColor = Color.FromArgb(38, 38, 38);
-            btnNeonix.SetBounds(80, 116, 500, 52);
-            btnNeonix.Click += btnNeonix_Click;
+            btnSlau.Text = "МЕТОДЫ РЕШЕНИЯ СЛАУ";
+            btnSlau.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnSlau.ForeColor = Color.White;
+            btnSlau.BackColor = Color.FromArgb(38, 38, 38);
+            btnSlau.SetBounds(80, 116, 500, 52);
+            btnSlau.Click += btnSlau_Click;
 
             btnExit.Text = "ВЫХОД";
             btnExit.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
@@ -183,7 +185,14 @@ namespace fl4k
             btnLeastSquares.SetBounds(80, 476, 500, 52);
             btnLeastSquares.Click += btnLeastSquares_Click;
 
-            btnExit.SetBounds(80, 544, 500, 48);
+            btnSortirovka.Text = "СОРТИРОВКА";
+            btnSortirovka.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnSortirovka.ForeColor = Color.White;
+            btnSortirovka.BackColor = Color.FromArgb(38, 38, 38);
+            btnSortirovka.SetBounds(80, 536, 500, 52);
+            btnSortirovka.Click += btnSortirovka_Click;
+
+            btnExit.SetBounds(80, 604, 500, 48);
             btnExit.Click += btnExit_Click;
 
             choiceCard.Controls.Add(cardTitle);
@@ -194,7 +203,8 @@ namespace fl4k
             choiceCard.Controls.Add(btnNewton);
             choiceCard.Controls.Add(btnIntegral);
             choiceCard.Controls.Add(btnLeastSquares);
-            choiceCard.Controls.Add(btnNeonix);
+            choiceCard.Controls.Add(btnSlau);
+            choiceCard.Controls.Add(btnSortirovka);
             choiceCard.Controls.Add(btnExit);
 
             contentPanel.Controls.Add(choiceCard);

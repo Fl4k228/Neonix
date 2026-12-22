@@ -13,7 +13,8 @@ namespace fl4k
         public event Action? NewtonRequested;
         public event Action? IntegralRequested;
         public event Action? LeastSquaresRequested;
-        public event Action? NeonixRequested;
+        public event Action? SlauRequested;
+        public event Action? SortirovkaRequested;
         public event Action? ExitRequested;
 
         public MainForm()
@@ -58,8 +59,11 @@ namespace fl4k
         private void btnGoldenSection_Click(object? sender, EventArgs e)
             => GoldenSectionRequested?.Invoke();
 
-        private void btnNeonix_Click(object? sender, EventArgs e)
-            => NeonixRequested?.Invoke();
+        private void btnSortirovka_Click(object? sender, EventArgs e)
+            => SortirovkaRequested?.Invoke();
+
+        private void btnSlau_Click(object? sender, EventArgs e)
+            => SlauRequested?.Invoke();
 
         private void btnVieto_Click(object? sender, EventArgs e)
             => VietoRequested?.Invoke();

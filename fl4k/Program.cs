@@ -48,8 +48,11 @@ namespace fl4k
             form.LeastSquaresRequested += () =>
                 OpenLaboratory(new LeastSquaresForm());
 
-            form.NeonixRequested += () =>
+            form.SortirovkaRequested += () =>
                 OpenLaboratory(new NeonixForm());
+
+            form.SlauRequested += () =>
+                OpenLaboratory(new SlauForm());
 
             form.ExitRequested += ExitApplication;
             form.FormClosed += MainForm_FormClosed;
