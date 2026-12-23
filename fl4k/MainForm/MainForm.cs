@@ -14,6 +14,7 @@ namespace fl4k
         public event Action? IntegralRequested;
         public event Action? LeastSquaresRequested;
         public event Action? SlauRequested;
+        public event Action? CoordinateDescentRequested;
         public event Action? SortirovkaRequested;
         public event Action? ExitRequested;
 
@@ -76,6 +77,9 @@ namespace fl4k
 
         private void btnLeastSquares_Click(object? sender, EventArgs e)
             => LeastSquaresRequested?.Invoke();
+
+        private void btnCoordinateDescent_Click(object? sender, EventArgs e)
+            => CoordinateDescentRequested?.Invoke();
 
         private void btnExit_Click(object? sender, EventArgs e)
             => ExitRequested?.Invoke();

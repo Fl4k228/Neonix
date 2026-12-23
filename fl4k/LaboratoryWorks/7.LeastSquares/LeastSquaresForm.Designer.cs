@@ -14,7 +14,6 @@ namespace fl4k
         private ToolStripMenuItem importExcelMenuItem = null!;
         private ToolStripMenuItem importGoogleMenuItem = null!;
         private ToolStripMenuItem addRowMenuItem = null!;
-        private ToolStripMenuItem deleteRowMenuItem = null!;
         private ToolStripMenuItem clearMenuItem = null!;
         private Panel headerPanel = null!;
         private DataGridView gridPoints = null!;
@@ -45,7 +44,6 @@ namespace fl4k
             importExcelMenuItem = new ToolStripMenuItem("Импорт Excel / CSV");
             importGoogleMenuItem = new ToolStripMenuItem("Google Таблицы");
             addRowMenuItem = new ToolStripMenuItem("Добавить точку");
-            deleteRowMenuItem = new ToolStripMenuItem("Удалить точку");
             clearMenuItem = new ToolStripMenuItem("Очистить");
             headerPanel = new Panel();
             gridPoints = new DataGridView();
@@ -59,13 +57,12 @@ namespace fl4k
             SuspendLayout();
             menuStrip.Visible = false;
             menuStrip.Items.AddRange(new ToolStripItem[] { calculateMenuItem, generateMenuItem,
-                importExcelMenuItem, importGoogleMenuItem, addRowMenuItem, deleteRowMenuItem, clearMenuItem });
+                importExcelMenuItem, importGoogleMenuItem, addRowMenuItem, clearMenuItem });
             calculateMenuItem.Click += calculateMenuItem_Click;
             generateMenuItem.Click += generateMenuItem_Click;
             importExcelMenuItem.Click += importExcelMenuItem_Click;
             importGoogleMenuItem.Click += importGoogleMenuItem_Click;
             addRowMenuItem.Click += addRowMenuItem_Click;
-            deleteRowMenuItem.Click += deleteRowMenuItem_Click;
             clearMenuItem.Click += clearMenuItem_Click;
 
             // Боковая панель NEONIX
@@ -74,7 +71,7 @@ namespace fl4k
             var brand = new Label { Text = "NEONIX", Font = new Font("Segoe UI",22F,FontStyle.Bold),
                 ForeColor = Color.White, BackColor = Color.Transparent, TextAlign = ContentAlignment.MiddleCenter,
                 Location = new Point(18,22), Size = new Size(202,48) };
-            var sideCaption = new Label { Text = "", Font = new Font("Segoe UI",8.5F,FontStyle.Bold),
+            var sideCaption = new Label { Text = "МЕТОД НАИМЕНЬШИХ КВАДРАТОВ", Font = new Font("Segoe UI",8.5F,FontStyle.Bold),
                 ForeColor = Color.FromArgb(145,145,145), BackColor = Color.Transparent, TextAlign = ContentAlignment.MiddleCenter,
                 Location = new Point(14,76), Size = new Size(210,38) };
             sidebar.Controls.Add(brand); sidebar.Controls.Add(sideCaption);
@@ -94,8 +91,7 @@ namespace fl4k
             MakeButton("ИМПОРТ EXCEL / CSV", 250, importExcelMenuItem_Click);
             MakeButton("GOOGLE ТАБЛИЦЫ", 304, importGoogleMenuItem_Click);
             MakeButton("ДОБАВИТЬ ТОЧКУ", 358, addRowMenuItem_Click);
-            MakeButton("УДАЛИТЬ ТОЧКУ", 412, deleteRowMenuItem_Click);
-            MakeButton("ОЧИСТИТЬ", 466, clearMenuItem_Click);
+            MakeButton("ОЧИСТИТЬ", 412, clearMenuItem_Click);
 
             headerPanel.BackColor = Color.FromArgb(22,22,22);
             headerPanel.Location = new Point(238,0); headerPanel.Size = new Size(1042,112);
@@ -106,6 +102,7 @@ namespace fl4k
             labelSubtitle.AutoSize = true; labelSubtitle.BackColor = Color.Transparent;
             labelSubtitle.Font = new Font("Segoe UI",9F); labelSubtitle.ForeColor = Color.FromArgb(155,155,155);
             labelSubtitle.Location = new Point(32,68);
+            labelSubtitle.Text = "Линейная и квадратичная аппроксимация по заданным точкам";
             headerPanel.Controls.Add(labelTitle); headerPanel.Controls.Add(labelSubtitle);
 
             labelTableTitle.AutoSize=true; labelTableTitle.Font=new Font("Segoe UI",10F,FontStyle.Bold);
@@ -121,7 +118,12 @@ namespace fl4k
             gridPoints.ColumnHeadersBorderStyle=DataGridViewHeaderBorderStyle.Single; gridPoints.ColumnHeadersHeight=36;
             gridPoints.ColumnHeadersHeightSizeMode=DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             gridPoints.EnableHeadersVisualStyles=false; gridPoints.GridColor=Color.FromArgb(55,55,55);
-            gridPoints.RowHeadersVisible=false; gridPoints.RowTemplate.Height=32;
+            gridPoints.RowHeadersVisible=true; gridPoints.RowHeadersWidth=42; gridPoints.RowTemplate.Height=32;
+            gridPoints.RowHeadersBorderStyle=DataGridViewHeaderBorderStyle.Single;
+            gridPoints.RowHeadersDefaultCellStyle=new DataGridViewCellStyle { BackColor=Color.FromArgb(35,35,35),
+                ForeColor=Color.FromArgb(145,145,145), SelectionBackColor=Color.FromArgb(35,35,35),
+                SelectionForeColor=Color.White, Alignment=DataGridViewContentAlignment.MiddleCenter,
+                Font=new Font("Segoe UI",9F,FontStyle.Bold) };
             gridPoints.SelectionMode=DataGridViewSelectionMode.FullRowSelect; gridPoints.MultiSelect=false;
             gridPoints.Location=new Point(260,160); gridPoints.Size=new Size(350,520);
             gridPoints.Anchor=AnchorStyles.Top|AnchorStyles.Bottom|AnchorStyles.Left;
@@ -152,6 +154,7 @@ namespace fl4k
             labelFooter.AutoSize=true; labelFooter.Anchor=AnchorStyles.Bottom|AnchorStyles.Left|AnchorStyles.Right;
             labelFooter.Font=new Font("Segoe UI",8.5F); labelFooter.ForeColor=Color.FromArgb(135,135,135);
             labelFooter.Location=new Point(262,708);
+            labelFooter.Text="Введите пары X и Y или используйте команды слева для загрузки данных.";
 
             AutoScaleDimensions=new SizeF(7F,15F); AutoScaleMode=AutoScaleMode.Font;
             BackColor=Color.FromArgb(14,14,14); ForeColor=Color.FromArgb(245,245,245);

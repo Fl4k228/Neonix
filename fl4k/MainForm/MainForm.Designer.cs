@@ -19,6 +19,7 @@ namespace fl4k
         private MainMenuButton btnNewton = null!;
         private MainMenuButton btnIntegral = null!;
         private MainMenuButton btnLeastSquares = null!;
+        private MainMenuButton btnCoordinateDescent = null!;
         private MainMenuButton btnExit = null!;
 
         protected override void Dispose(bool disposing)
@@ -46,6 +47,7 @@ namespace fl4k
             btnNewton = new MainMenuButton();
             btnIntegral = new MainMenuButton();
             btnLeastSquares = new MainMenuButton();
+            btnCoordinateDescent = new MainMenuButton();
             btnExit = new MainMenuButton();
 
             var brand = new Label();
@@ -115,7 +117,7 @@ namespace fl4k
             contentPanel.Dock = DockStyle.Fill;
             contentPanel.BackColor = Color.FromArgb(14, 14, 14);
 
-            choiceCard.Size = new Size(660, 680);
+            choiceCard.Size = new Size(660, 730);
             choiceCard.BackColor = Color.FromArgb(30, 30, 30);
 
             cardTitle.Text = "ВЫБЕРИТЕ ЛАБОРАТОРНУЮ РАБОТУ";
@@ -164,7 +166,7 @@ namespace fl4k
             btnSlau.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnSlau.ForeColor = Color.White;
             btnSlau.BackColor = Color.FromArgb(38, 38, 38);
-            btnSlau.SetBounds(80, 116, 500, 52);
+            btnSlau.SetBounds(80, 536, 500, 52);
             btnSlau.Click += btnSlau_Click;
 
             btnExit.Text = "ВЫХОД";
@@ -189,14 +191,23 @@ namespace fl4k
             btnSortirovka.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
             btnSortirovka.ForeColor = Color.White;
             btnSortirovka.BackColor = Color.FromArgb(38, 38, 38);
-            btnSortirovka.SetBounds(80, 536, 500, 52);
+            btnSortirovka.SetBounds(80, 116, 500, 52);
             btnSortirovka.Click += btnSortirovka_Click;
 
-            btnExit.SetBounds(80, 604, 500, 48);
+            btnCoordinateDescent.Text = "МЕТОД ПОКООРДИНАТНОГО СПУСКА";
+            btnCoordinateDescent.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            btnCoordinateDescent.ForeColor = Color.White;
+            btnCoordinateDescent.BackColor = Color.FromArgb(38, 38, 38);
+            btnCoordinateDescent.SetBounds(80, 596, 500, 52);
+            btnCoordinateDescent.Click += btnCoordinateDescent_Click;
+
+            btnExit.SetBounds(80, 656, 500, 48);
             btnExit.Click += btnExit_Click;
 
+            // Кнопки добавляются в том же порядке, в котором они расположены в меню.
             choiceCard.Controls.Add(cardTitle);
             choiceCard.Controls.Add(cardSubtitle);
+            choiceCard.Controls.Add(btnSortirovka);
             choiceCard.Controls.Add(btnDichotomy);
             choiceCard.Controls.Add(btnGoldenSection);
             choiceCard.Controls.Add(btnVieto);
@@ -204,7 +215,7 @@ namespace fl4k
             choiceCard.Controls.Add(btnIntegral);
             choiceCard.Controls.Add(btnLeastSquares);
             choiceCard.Controls.Add(btnSlau);
-            choiceCard.Controls.Add(btnSortirovka);
+            choiceCard.Controls.Add(btnCoordinateDescent);
             choiceCard.Controls.Add(btnExit);
 
             contentPanel.Controls.Add(choiceCard);

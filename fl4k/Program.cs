@@ -54,6 +54,9 @@ namespace fl4k
             form.SlauRequested += () =>
                 OpenLaboratory(new SlauForm());
 
+            form.CoordinateDescentRequested += () =>
+                OpenLaboratory(new CoordinateDescentForm());
+
             form.ExitRequested += ExitApplication;
             form.FormClosed += MainForm_FormClosed;
 
